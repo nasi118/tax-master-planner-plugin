@@ -14,7 +14,7 @@ metadata:
 
 Answer federal tax research questions with primary authority, using Bizora Tax Research (IRC, Treasury Regulations, IRS notices, revenue rulings and procedures, publications, Tax Court cases, enacted bills).
 
-**Which tool:** use Bizora's `tax-research` tool from the plugin's Bizora connection. The first time, Claude asks the user to sign in to Bizora; research then runs on the user's own Bizora account and credits. If that connection is unavailable, use the Tax Master connector's `research_tax_question` if it is listed; otherwise tell the user to connect Bizora.
+**Which tool:** use Bizora's `tax-research` tool from the plugin's Bizora connection. The first time, Claude asks the user to sign in to Bizora; research then runs on the user's own Bizora account and credits. If that connection is unavailable, tell the user to connect Bizora.
 
 ## Workflow
 

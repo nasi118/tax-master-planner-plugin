@@ -46,7 +46,7 @@ Website: https://aitaxstrategyadvisors.com · Documentation: https://planner.ait
 
 ## Limits
 
-Planning estimates only. Federal individual income tax for TY2025 and TY2026; no state
+Planning estimates only. Federal individual income tax for TY2024 through TY2027; no state
 returns or filing. Use fictional or de-identified data unless your deployment is approved
 for client data. Review by a qualified preparer is required before advice is given.
 

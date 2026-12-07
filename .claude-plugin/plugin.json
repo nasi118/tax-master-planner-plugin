@@ -1,13 +1,14 @@
 {
   "name": "tax-master-planner",
-  "version": "0.7.1",
-  "description": "AI Tax Master Planner: individual federal income tax planning for TY2025–2026, built by a CPA. Import a Form 1040, compare scenarios in an interactive planner view, produce a client-ready report, review and reconcile returns, train staff, and research authority with Bizora.",
+  "version": "0.7.2",
+  "description": "AI Tax Master Planner: individual federal income tax planning for TY2024–TY2027, built by a CPA. Import a Form 1040, compare scenarios in an interactive planner view, produce a client-ready report, review and reconcile returns, train staff, and research authority with Bizora.",
   "author": {
     "name": "Anastasiya Isayenka, CPA · AI Tax Strategy Advisors",
     "email": "aisayenka@aitaxstrategyadvisors.com",
     "url": "https://aitaxstrategyadvisors.com"
   },
   "homepage": "https://planner.aitaxstrategyadvisors.com/connector/",
+  "privacyPolicyUrl": "https://planner.aitaxstrategyadvisors.com/connector/privacy.html",
   "keywords": [
     "tax",
     "tax-planning",

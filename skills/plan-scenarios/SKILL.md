@@ -4,7 +4,7 @@ description: >
   This skill should be used when the user asks to "run a tax projection",
   "model tax scenarios", "compare planning options", "build a 1040 walk",
   "what if the client does a Roth conversion / maxes the 401(k) / bunches charity",
-  "project TY2025 or TY2026 tax", "show the Rivera / Doe demo", or uploads a Form 1040 / prior-year return,
+  "project TY2024 through TY2027 tax", "show the Rivera / Doe demo", or uploads a Form 1040 / prior-year return,
   or asks for a client report or planning letter. Runs the Tax Master engine:
   a Base column plus up to five planning columns, shown in the interactive planner view.
 metadata:
@@ -13,7 +13,7 @@ metadata:
 
 # Plan Scenarios
 
-Produce individual federal income tax projections for TY2025 or TY2026 with the **Tax Master** engine (connector tools `plan_client`, `list_planning_strategies`, `get_demo_client`, `calculate_federal_tax`, `calculate_estimated_payments`, and Bizora's `tax-research` tool for citations). `plan_client` opens the interactive planner view in the chat: summary cards, tax composition, headroom and thresholds, insights, the Form 1040 walk, and a scenario builder the user can edit and recalculate.
+Produce individual federal income tax projections for TY2024 through TY2027 with the **Tax Master** engine (connector tools `plan_client`, `list_planning_strategies`, `get_demo_client`, `calculate_federal_tax`, `calculate_estimated_payments`, and Bizora's `tax-research` tool for citations). `plan_client` opens the interactive planner view in the chat: summary cards, tax composition, headroom and thresholds, insights, the Form 1040 walk, and a scenario builder the user can edit and recalculate.
 
 ## Core rules
 
@@ -22,6 +22,7 @@ Produce individual federal income tax projections for TY2025 or TY2026 with the 
 3. **Never invent facts.** A missing amount is zero in the engine, so list every assumption. Ask only for facts that change the answer and cannot be assumed: tax year, filing status, ages 65+ (affects the senior deduction and standard deduction), dependents.
 4. **Data.** Use fictional or de-identified facts unless the user confirms their deployment is approved for client data. Never send names, SSNs or addresses.
 5. **Checks come first.** Every result has `checks`. If `checks.allTie` is false, say so first and do not rely on the figures. Raise every flag in `checks.flags` as an item to confirm, with its cite. Fix flagged inputs from the source documents when you can (for example, enter W-2 box 5 Medicare wages) and run again.
+6. **Free tier.** Without a trial link, the Tax Master connector runs only the Rivera and Doe demos, and planning columns on a demo accept library strategies, levers and growth. Own figures (inputs, client records, Form 1040 import, calculate_federal_tax, calculate_estimated_payments) and column overrides or adjustments return the trial message: say so plainly and offer the demo version.
 
 ## Workflow
 
@@ -56,7 +57,7 @@ Call `calculate_estimated_payments` with prior-year tax and AGI, projected tax f
 ### 6. Deliverables
 - **Client report:** when the user asks for a report, letter or deliverable (or presses **Client report** in the view), ask in one question for recommendations, client objectives and constraints if not already discussed, then call `build_client_report` with the same source and columns plus `recommendations`, `objectives`, `constraints`, `preparer` and `firm`. Publish the returned `html` as a shareable page (artifact) titled with the returned `title`, or save it as an .html file if artifacts are unavailable; mention it can be printed to PDF. Do not rewrite the report's figures.
 - On request, build a workpaper spreadsheet from the result: Summary, 1040 Walk (all 41 rows × columns), Strategies and notes, Insights, Assumptions & open items. Keep source figures from the tool result.
-- Cite authority from the strategy `authority` field and engine diagnostics `cite`. Verify any citation or threshold the advice relies on with Bizora's `tax-research` tool (primary authority; fallback `research_tax_question`) and list its numbered sources. If it returns a recorded demo answer, say so.
+- Cite authority from the strategy `authority` field and engine diagnostics `cite`. Verify any citation or threshold the advice relies on with Bizora's `tax-research` tool (primary authority) and list its numbered sources. If Bizora is unavailable, tell the user to connect Bizora. If it returns a recorded demo answer, say so.
 
 ## Additional resources
 - `references/input-fields.md` — fact → Tax Master input field map
