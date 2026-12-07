@@ -8,7 +8,7 @@ description: >
   or asks for a client report or planning letter. Runs the Tax Master engine:
   a Base column plus up to five planning columns, shown in the interactive planner view.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Plan Scenarios
@@ -21,6 +21,7 @@ Produce individual federal income tax projections for TY2025 or TY2026 with the 
 2. **How columns work.** Column 1 is **Base** — the status quo from the facts given. Each planning column is Base plus its own changes only: strategies, quick levers, typed overrides (exact amounts), adjustments (amounts added to Base), or growth for a next-year projection. Name each column for what it changes. Up to five planning columns.
 3. **Never invent facts.** A missing amount is zero in the engine, so list every assumption. Ask only for facts that change the answer and cannot be assumed: tax year, filing status, ages 65+ (affects the senior deduction and standard deduction), dependents.
 4. **Data.** Use fictional or de-identified facts unless the user confirms their deployment is approved for client data. Never send names, SSNs or addresses.
+5. **Checks come first.** Every result has `checks`. If `checks.allTie` is false, say so first and do not rely on the figures. Raise every flag in `checks.flags` as an item to confirm, with its cite. Fix flagged inputs from the source documents when you can (for example, enter W-2 box 5 Medicare wages) and run again.
 
 ## Workflow
 
@@ -41,6 +42,7 @@ If the user named scenarios, model those. Otherwise call `list_planning_strategi
 Call `plan_client`. From the result, report:
 - The lowest-tax column and its saving versus Base, plus the main trade-off (cash outlay, future-year effect, risk, required elections or documentation).
 - Insights the engine flagged: bracket headroom (room before the rate rises — the natural size for a Roth conversion), NIIT threshold proximity, AMT offsets, strategy prerequisites ("Confirm: …"), and engine warnings with their citations.
+- Checks: "All N line ties pass" (or which failed), then each flag to confirm.
 - Assumptions and open items.
 
 Keep the reply short: the view already shows the numbers. Do not repeat the whole walk in text.
@@ -49,7 +51,7 @@ Keep the reply short: the view already shows the numbers. Do not repeat the whol
 When the user asks for a change ("make the Roth $60k", "add a column with an HSA"), call `plan_client` again with the previous `request` from the last result, edited. The user may also edit in the view's Scenarios tab; the view then updates Claude's context with the new columns.
 
 ### 5. Estimated payments (when asked)
-Call `calculate_estimated_payments` with prior-year tax and AGI, projected tax from the chosen column, withholding and payments made. State its limits: no penalty or due-date calculation.
+Call `calculate_estimated_payments` with prior-year tax and AGI, projected tax from the chosen column, withholding and payments made (only payments the IRS account shows as applied to that year). Report the required payment, both safe harbors, the due dates still ahead and the amount for each. When the projection is uncertain, recommend the prior-year safe harbor. State its limits: no penalty or interest calculation.
 
 ### 6. Deliverables
 - **Client report:** when the user asks for a report, letter or deliverable (or presses **Client report** in the view), ask in one question for recommendations, client objectives and constraints if not already discussed, then call `build_client_report` with the same source and columns plus `recommendations`, `objectives`, `constraints`, `preparer` and `firm`. Publish the returned `html` as a shareable page (artifact) titled with the returned `title`, or save it as an .html file if artifacts are unavailable; mention it can be printed to PDF. Do not rewrite the report's figures.

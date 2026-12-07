@@ -7,7 +7,7 @@ description: >
   "compliance check", or hands over a tax projection, draft Form 1040, or planning
   workpaper and wants errors, risks and open items found before it goes to a client.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Review Workpapers
@@ -26,9 +26,10 @@ Act as the reviewer on an individual income tax projection or draft return, usin
 1. **Scope.** Identify the item (projection, draft return, scenario workpaper), tax year, filing status, version and preparer. Read every attached file, or pull it from ~~document storage.
 2. **Rebuild.** Map the preparer's inputs to Tax Master fields (see the plan-scenarios skill's `input-fields.md`) and the scenarios to planning columns. Use a full `client` record when the file has module detail (passive activities, capital lots, K-1s).
 3. **Reconcile.** Call `review_client` with `returnAmounts` keyed by walk line (`l1a`, `l9`, `l11`, `l12`, `l13a`, `l15`, `l16`, `l17`, `l24`, `l33`, `l34`, `l37` …) from the preparer's file and a `tolerance` (default $1). Every `difference` is a finding; trace the cause.
-4. **Engine checks.** From `review_client`: list engine and module diagnostics (with citations), scenario diagnostics, source coverage gaps, and pending supporting documents.
-5. **Checklist.** Work through `references/review-checklist.md` for judgment items the engine cannot see (elections, documentation, eligibility, presentation). Skip sections that do not apply in one line.
-6. **Cascade.** For each error, run `plan_client` with the corrected input as a planning column ("Corrected: …") to show the full downstream effect on AGI-based limits, NIIT, QBI, credits and carryforwards in one finding.
+4. **Engine checks.** From `review_client`: report `checks` first (every Form 1040 line tie must pass; a failed tie stops the review), then each flag in `checks.flags` as a finding with its cite, then engine and module diagnostics (with citations), scenario diagnostics, source coverage gaps, and pending supporting documents.
+5. **Source conflicts.** When the file holds more than one version of a document (original and corrected 1099, preliminary and revised K-1, draft and final organizer), use the latest and list the superseded version as a finding. Verify estimated payments against the IRS account, not the client's tracker.
+6. **Checklist.** Work through `references/review-checklist.md` for judgment items the engine cannot see (elections, documentation, eligibility, presentation). Skip sections that do not apply in one line.
+7. **Cascade.** For each error, run `plan_client` with the corrected input as a planning column ("Corrected: …") to show the full downstream effect on AGI-based limits, NIIT, QBI, credits and carryforwards in one finding.
 
 ## Output
 

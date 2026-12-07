@@ -18,10 +18,12 @@ Use these keys in `inputs` (Base), `overrides` and `adjustments` (planning colum
 | Schedule 1 income | `schC`, `schE`, `farm`, `unemployment`, `otherIncome`, `stateRefund`, `alimonyRec`, `eblAddback` | Business, rental/K-1 (after limits), other |
 | | `seK1` | Self-employment earnings from K-1s |
 | | `niiOther` | Other net investment income (passive, royalties) |
+| | `niiExclude` | Interest or dividends that are not investment income, e.g. self-charged interest on a loan to a nonpassive S corporation (Reg. §1.1411-4(g)(5)) |
+| | `gainNotNii` | §1231 or capital gain from an active trade or business (not investment income) |
 | Adjustments | `hsa`, `sepIra`, `seHealth`, `iraDed`, `studentLoan`, `educator`, `earlyPenalty`, `alimonyPaid`, `otherAdj` | Schedule 1 Part II |
 | Itemized | `medical`, `stateTax`, `realEstateTax`, `persPropTax`, `mortgageInt`, `invInt`, `charityCash`, `charityNoncash`, `casualty`, `otherItemized` | Schedule A before limits; `forceItemize: 1` to itemize anyway |
 | Deductions | `carLoanInt` | Qualified car loan interest (Schedule 1-A) |
-| QBI | `qbiDed` (null = calculate), `qbiCarry`, `reitPtp` | Use `qbiItems` for per-business W-2/UBIA/SSTB detail |
+| QBI | `qbiDed` (null = calculate), `qbiCarry`, `reitPtp` | Pass `qbiItems` (top level, next to `inputs`) for per-business QBI, W-2 wages, UBIA and SSTB detail |
 | Credits | `ctcKids`, `odcDeps` | Counts of qualifying children / other dependents |
 | | `ftc`, `childCare`, `education`, `otherNonref`, `amtCredit` | Credits and prior-year minimum tax credit |
 | AMT | `isoSpread`, `pabInt`, `otherAmtAdj`, `amtGainAdj` | Form 6251 items |
