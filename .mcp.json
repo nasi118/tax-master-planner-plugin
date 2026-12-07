@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "tax-master": {
+      "type": "http",
+      "url": "https://new-app-sigma-mocha.vercel.app/api/mcp"
+    },
+    "bizora": {
+      "type": "http",
+      "url": "https://mcp.api-bizora.ai/mcp"
+    }
+  }
+}

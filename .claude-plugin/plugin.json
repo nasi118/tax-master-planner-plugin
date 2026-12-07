@@ -1,0 +1,21 @@
+{
+  "name": "tax-master-planner",
+  "version": "0.6.0",
+  "description": "Individual federal income tax planning for TY2025\u20132026 on the Tax Master engine: import a Form 1040, compare scenarios in an interactive planner view, produce a client-ready report, review and reconcile returns, train staff, and research authority with Bizora.",
+  "author": {
+    "name": "AI Tax Strategy Advisors",
+    "email": "aisayenka@aitaxstrategyadvisors.com",
+    "url": "https://new-app-sigma-mocha.vercel.app/connector/"
+  },
+  "homepage": "https://new-app-sigma-mocha.vercel.app/connector/",
+  "keywords": [
+    "tax",
+    "tax-planning",
+    "form-1040",
+    "cpa",
+    "workpapers",
+    "training"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": ".claude-plugin/icon.png"
+}

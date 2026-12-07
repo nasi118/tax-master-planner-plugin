@@ -1,0 +1,49 @@
+# Tax Master Planner
+
+A Claude plugin for individual federal income tax planning (TY2025–2026), running on the
+[Tax Master](https://new-app-sigma-mocha.vercel.app/planner/) engine by Anastasiya Isayenka, CPA.
+
+## What it does
+
+| Skill | What it does | Try saying |
+|---|---|---|
+| **plan-scenarios** | Upload a Form 1040 to start, or use facts or a demo household. Base plus up to five planning columns from the 17-strategy library or quick levers, run on the Tax Master engine. Opens the interactive planner view: summary, tax composition, bracket headroom and thresholds, insights, the Form 1040 walk, and an editable scenario builder. Ends with a client-ready report you can share or print. | "Here is last year's return — plan 2026 and give me a client report" |
+| **review-workpapers** | Rebuilds the return in Tax Master, reconciles it line by line to the preparer's amounts, lists engine diagnostics, then a reviewer checklist, ranked findings and a sign-off block. | "Review this projection before I send it" |
+| **tax-research** | Regulatory questions answered by Bizora Tax Research with numbered primary-authority sources (IRC, regulations, notices, cases, bills). | "Cite the authority for the 2026 SALT phase-down" |
+| **train-staff** | Planning and training versions of workpapers, practice cases at three levels on the demo households, walkthroughs, quizzes and planted-error review drills, all graded by the engine. | "Make a Level 2 practice case with an answer key" |
+
+## What this plugin connects to and sends
+
+The plugin declares two remote connections in `.mcp.json` and runs nothing on your computer:
+
+| Connection | URL | What Claude sends | Sign-in |
+|---|---|---|---|
+| Tax Master (AI Tax Strategy Advisors) | `https://new-app-sigma-mocha.vercel.app/api/mcp` | Tax year, filing status and dollar amounts for a household; planning columns; Form 1040 line amounts read from a return you upload; report text you choose to include | None |
+| Bizora Tax Research | `https://mcp.api-bizora.ai/mcp` | The tax research questions you ask | Your own Bizora account |
+
+All calculations run on the Tax Master server, which keeps nothing after each request. The skills tell Claude to replace client names with placeholders and never to send Social Security numbers, addresses or account numbers. The plugin contains no scripts, hooks or executables.
+
+Bizora Tax Research is built in as its own connection (each user signs in to Bizora once and uses their own Bizora account): ask a regulatory question ("What does §164(b)(7) say about the 2026 SALT phase-down? Cite authority.") and Claude answers with numbered primary-authority sources. Optional: document storage for client files.
+
+## Privacy Policy
+
+Full policy: https://new-app-sigma-mocha.vercel.app/connector/privacy.html
+
+- **Collection:** only the inputs needed for each calculation (amounts, filing status, planning choices, return line amounts, optional report text).
+- **Use:** to compute and return the result. Not sold, not used for advertising or AI training.
+- **Storage and retention:** the Tax Master connector is stateless; requests are processed in memory and discarded. The host (Vercel) keeps standard technical request logs, without calculation contents, for a limited period.
+- **Third parties:** Vercel (hosting); Bizora, for research questions sent under your own Bizora account and governed by Bizora's privacy policy.
+- **Contact:** AI Tax Strategy Advisors, aisayenka@aitaxstrategyadvisors.com
+
+## Support
+
+Documentation: https://new-app-sigma-mocha.vercel.app/connector/ · Email: aisayenka@aitaxstrategyadvisors.com
+
+## Limits
+
+Planning estimates only. Federal individual income tax for TY2025 and TY2026; no state
+returns or filing. Use fictional or de-identified data unless your deployment is approved
+for client data. Review by a qualified preparer is required before advice is given.
+
+## Version
+0.6.0 — directory release: privacy policy, documentation, data disclosure.
