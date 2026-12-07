@@ -12,10 +12,16 @@ Website: https://aitaxstrategyadvisors.com · Email: aisayenka@aitaxstrategyadvi
 
 | Skill | What it does | Try saying |
 |---|---|---|
-| **plan-scenarios** | Upload a Form 1040 to start, or use facts or a demo household. Base plus up to five planning columns from the 17-strategy library or quick levers, run on the Tax Master engine. Opens the interactive planner view: summary, tax composition, bracket headroom and thresholds, insights, the Form 1040 walk, and an editable scenario builder. Every result shows its checks: each Form 1040 total tied to its parts, the legal authority for each line, and flags for amounts that look missing. Ends with a client-ready report you can share or print. | "Here is last year's return — plan 2026 and give me a client report" |
+| **plan-scenarios** | Start from a demo household, or (with a trial link) upload a Form 1040 or describe a household. Base plus up to five planning columns from the 17-strategy library or quick levers, run on the Tax Master engine. Opens the interactive planner view: summary, tax composition, bracket headroom and thresholds, insights, the Form 1040 walk, and an editable scenario builder. Every result shows its checks: each Form 1040 total tied to its parts, the legal authority for each line, and flags for amounts that look missing. Ends with a client-ready report you can share or print. | "Here is last year's return — plan 2026 and give me a client report" |
 | **review-workpapers** | Rebuilds the return in Tax Master, reconciles it line by line to the preparer's amounts, lists engine diagnostics, then a reviewer checklist, ranked findings and a sign-off block. | "Review this projection before I send it" |
 | **tax-research** | Regulatory questions answered by Bizora Tax Research with numbered primary-authority sources (IRC, regulations, notices, cases, bills). | "Cite the authority for the 2026 SALT phase-down" |
 | **train-staff** | Planning and training versions of workpapers, practice cases at three levels on the demo households, walkthroughs, quizzes and planted-error review drills, all graded by the engine. | "Make a Level 2 practice case with an answer key" |
+
+## Free demos and the 30-day trial
+
+- **Free, no account:** the fictional Rivera (TY2025) and Doe (TY2026) demo households, including planning columns built from library strategies, quick levers and growth.
+- **Free 30-day trial link:** needed to plan your own clients, import a Form 1040, run the standalone tax and estimated-payment calculators, or enter custom amounts (overrides or adjustments) on a demo. Without one, those requests return a message about the trial. Email aisayenka@aitaxstrategyadvisors.com for a link, then add it in Claude as a custom connector named Tax Master, as the [documentation](https://planner.aitaxstrategyadvisors.com/connector/) describes.
+- **Bizora Tax Research** uses your own Bizora account.
 
 ## What this plugin connects to and sends
 
@@ -51,6 +57,10 @@ returns or filing. Use fictional or de-identified data unless your deployment is
 for client data. Review by a qualified preparer is required before advice is given.
 
 ## Version
+0.7.3 — listing details: display name, documentation, support and repository links; description and README state the free demos and the 30-day trial.
+
+0.7.2 — privacy policy link in the manifest, tax years 2024 through 2027, Bizora-only research, free-tier rules in the skills.
+
 0.7.1 — new name, AI Tax Master Planner; creator credit, website and contact details.
 
 0.7.0 — checks on every result (Form 1040 line ties, authority for each line, flags for amounts to confirm), estimated-payment due dates, branded address planner.aitaxstrategyadvisors.com.
