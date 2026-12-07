@@ -1,13 +1,17 @@
 {
   "name": "tax-master-planner",
-  "version": "0.7.2",
-  "description": "AI Tax Master Planner: individual federal income tax planning for TY2024–TY2027, built by a CPA. Import a Form 1040, compare scenarios in an interactive planner view, produce a client-ready report, review and reconcile returns, train staff, and research authority with Bizora.",
+  "displayName": "AI Tax Master Planner",
+  "version": "0.7.3",
+  "description": "Federal Form 1040 planning for tax years 2024 through 2027, built by a CPA. Compare up to five scenarios in an interactive planner, review and reconcile returns, build client-ready reports, train staff, and research authority with Bizora. The fictional Rivera and Doe demos work with no account; your own clients and Form 1040 import need a free 30-day trial link.",
   "author": {
     "name": "Anastasiya Isayenka, CPA · AI Tax Strategy Advisors",
     "email": "aisayenka@aitaxstrategyadvisors.com",
     "url": "https://aitaxstrategyadvisors.com"
   },
   "homepage": "https://planner.aitaxstrategyadvisors.com/connector/",
+  "repository": "https://github.com/nasi118/tax-master-planner-plugin",
+  "documentationUrl": "https://planner.aitaxstrategyadvisors.com/connector/",
+  "supportUrl": "https://planner.aitaxstrategyadvisors.com/connector/",
   "privacyPolicyUrl": "https://planner.aitaxstrategyadvisors.com/connector/privacy.html",
   "keywords": [
     "tax",
