@@ -1,7 +1,12 @@
-# Tax Master Planner
+# AI Tax Master Planner
 
 A Claude plugin for individual federal income tax planning (TY2025–2026), running on the
-[Tax Master](https://planner.aitaxstrategyadvisors.com/planner/) engine by Anastasiya Isayenka, CPA.
+[Tax Master](https://planner.aitaxstrategyadvisors.com/planner/) engine.
+
+**Created by Anastasiya Isayenka, CPA**, founder of [AI Tax Strategy Advisors](https://aitaxstrategyadvisors.com).
+Anastasiya is a Big Four–trained tax CPA with about ten years in practice who builds AI tools
+that let tax professionals plan faster without giving up the checks a CPA would do by hand.
+Website: https://aitaxstrategyadvisors.com · Email: aisayenka@aitaxstrategyadvisors.com
 
 ## What it does
 
@@ -37,7 +42,7 @@ Full policy: https://planner.aitaxstrategyadvisors.com/connector/privacy.html
 
 ## Support
 
-Documentation: https://planner.aitaxstrategyadvisors.com/connector/ · Email: aisayenka@aitaxstrategyadvisors.com
+Website: https://aitaxstrategyadvisors.com · Documentation: https://planner.aitaxstrategyadvisors.com/connector/ · Email: aisayenka@aitaxstrategyadvisors.com
 
 ## Limits
 
@@ -46,6 +51,8 @@ returns or filing. Use fictional or de-identified data unless your deployment is
 for client data. Review by a qualified preparer is required before advice is given.
 
 ## Version
+0.7.1 — new name, AI Tax Master Planner; creator credit, website and contact details.
+
 0.7.0 — checks on every result (Form 1040 line ties, authority for each line, flags for amounts to confirm), estimated-payment due dates, branded address planner.aitaxstrategyadvisors.com.
 
 0.6.0 — directory release: privacy policy, documentation, data disclosure.
