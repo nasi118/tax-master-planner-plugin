@@ -1,6 +1,6 @@
 # AI Tax Master Planner
 
-A Claude plugin for individual federal income tax planning (TY2025–2026), running on the
+A Claude plugin for individual federal income tax planning (TY2024–2027), running on the
 [Tax Master](https://planner.aitaxstrategyadvisors.com/planner/) engine.
 
 **Created by Anastasiya Isayenka, CPA**, founder of [AI Tax Strategy Advisors](https://aitaxstrategyadvisors.com).
