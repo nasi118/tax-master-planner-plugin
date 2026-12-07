@@ -30,6 +30,6 @@ Use these keys in `inputs` (Base), `overrides` and `adjustments` (planning colum
 | Other taxes | `otherTax` | Schedule 2 other |
 | Payments | `wh`, `whOther`, `estimates`, `extension`, `otherPayments` | Withholding and payments |
 
-Also pass at the top level: `year` (2025/2026), `status` (single, mfj, mfs, hoh, qss), `seniors` (0–2), `blind` (0–2).
+Also pass at the top level: `year` (2024–2027), `status` (single, mfj, mfs, hoh, qss), `seniors` (0–2), `blind` (0–2).
 
 Passive activity limits, at-risk, the rental special allowance and capital transaction netting by lot are computed only from a full `client` record (module rows). With simple inputs, enter `schE` after limits and state that as an assumption.

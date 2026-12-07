@@ -17,9 +17,10 @@ Act as the reviewer on an individual income tax projection or draft return, usin
 ## Core rules
 
 1. **Recompute with the engine, not by hand.** Rebuild the return in Tax Master and compare. A figure that cannot be reproduced from the stated inputs is a finding. If the Tax Master tools are unavailable, say so and ask before falling back to a manual recomputation in code labeled "unverified".
-2. **Engine agreement is not tax-law validation.** A match proves consistency with Tax Master; positions and thresholds the advice relies on still need authority (verify each with Bizora's `tax-research` tool (fallback: `research_tax_question`), which returns primary-authority citations).
+2. **Engine agreement is not tax-law validation.** A match proves consistency with Tax Master; positions and thresholds the advice relies on still need authority (verify each with Bizora's `tax-research` tool, which returns primary-authority citations; if Bizora is unavailable, tell the user to connect Bizora).
 3. **Rank by consequence** to the client, not by effort to fix.
 4. **Data.** Fictional or de-identified data unless the deployment is approved for client data.
+5. **Free tier.** Without a trial link, the Tax Master connector runs only the Rivera and Doe demos, and planning columns on a demo accept library strategies, levers and growth. Own figures (inputs, client records, Form 1040 import, calculate_federal_tax, calculate_estimated_payments) and column overrides or adjustments return the trial message: say so plainly and offer the demo version.
 
 ## Workflow
 
